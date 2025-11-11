@@ -1,0 +1,64 @@
+def calculate_discount(price, age, is_student):
+    """
+    Расчет скидки на товар
+    """
+    discount = 0
+
+    # Скидка по возрасту
+    if age <= 18:
+        discount += 10
+    elif age >= 60:
+        discount += 15
+
+    #!Скидка для студентов, только если возраст 18-59!
+    if is_student and 18 <= age < 60:
+        discount += 10
+
+    # Максимальная скидка не более 25%
+    if discount > 25:
+        discount = 25
+
+    final_price = price - (price * discount / 100)
+    return final_price
+
+#--Прошёл--
+def validate_password(password):
+    """
+    Проверка надежности пароля
+    """
+    if len(password) < 6:
+        return "Слишком короткий"
+
+    has_upper = False
+    has_lower = False
+    has_digit = False
+
+    for char in password:
+        if char.isupper():
+            has_upper = True
+        if char.islower():
+            has_lower = True
+        if char.isdigit():
+            has_digit = True
+
+    if has_upper and has_lower and has_digit:
+        return "Надежный"
+    else:
+        return "Ненадежный"
+
+#--Прошёл--
+def get_temperature_status(temp):
+    """
+    Определение статуса температуры
+    """
+    if temp <= 0:
+        return "Лед"
+    elif temp < 10:  #До 10 (не включая 10)
+        return "Холодно"
+    elif temp < 20:  #10-20 (не включая 20)
+        return "Прохладно"
+    elif temp < 30:  #20-30 (не включая 30)
+        return "Тепло"
+    else:
+        return "Жарко"  #30 и выше
+
