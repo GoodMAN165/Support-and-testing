@@ -10,7 +10,7 @@ def calculate_discount(price, age, is_student):
     elif age >= 60:
         discount += 15
 
-    #!Скидка для студентов, только если возраст 18-59!
+
     if is_student:
         discount += 10
 
