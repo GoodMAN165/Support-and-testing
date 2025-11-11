@@ -11,7 +11,7 @@ def calculate_discount(price, age, is_student):
         discount += 15
 
     #!Скидка для студентов, только если возраст 18-59!
-    if is_student and 18 <= age < 60:
+    if is_student:
         discount += 10
 
     # Максимальная скидка не более 25%
